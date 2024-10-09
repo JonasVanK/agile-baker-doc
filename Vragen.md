@@ -1,4 +1,4 @@
 # Vragen voor de klant
 
-- Eerste vraag
+- Liever 1 globaal admin account of meerdere fixed accounts?
 - Tweede vraag
