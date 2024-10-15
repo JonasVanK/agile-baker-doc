@@ -4,3 +4,4 @@
 - Wie mag het dagoverzicht van de broden zie?
 - Moet er aangegeven/geselecteerd worden welke broden van een bestelling al genomen zijn?
 - kan er op voorhand betaald worden?
+- Waar in het proces moet de naam van de kasier geselecteerd worden? Nu enkel voor betaling maar dient dit ook te gebeuren als er een bestelling wordt opgenomen?
