@@ -21,8 +21,8 @@
 - [Meeting preparation(1) 03-10](./Meeting/Preparation/Meeting_preparation_1_03-10.md)
 - [Meeting preparation(2) 16-10](./Meeting/Preparation/Meeting_preparation_2_16-10.md)
 ## Meeting rapports
-- [Meeting rapport(1) 03-10](./Meeting/Reports/MeetingReport1_03-10.md)
-- [Meeting rapport(2) 16-10](./Meeting/Reports/MeetingReport2_16-10.md)
+- [Meeting rapport(1) 03-10](./Meeting/Reports/Meeting_report_1_03-10.md)
+- [Meeting rapport(2) 16-10](./Meeting/Reports/Meeting_report_2_16-10.md)
 
 ## Data provide bye the client
 - [external orders](./images/Data_orders.png)
