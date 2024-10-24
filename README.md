@@ -15,6 +15,7 @@
   - [Meeting rapports](#meeting-rapports)
   - [Data provide bye the client](#data-provide-bye-the-client)
   - [Retrospective](#retrospective)
+  - [Standup](#standup)
 
 
 ## Important
@@ -37,3 +38,6 @@
 
 ## Retrospective
 - [Retro sprint 1](./Retrospective/Retro_sprint_1_redo.md)
+
+## Standup
+- [Standup 24-10-2024](./Standup/Standup_24-10-2024.md)
