@@ -7,9 +7,14 @@
 - [Documentation](#index-documentation)
 
 ## Index Documentation
-- [Important](#important)
-- [Meeting preparations](#meeting-preparations) 
-- [Meeting rapports](#meeting-rapports)
+- [Bakkerij 2](#bakkerij-2)
+  - [Index](#index)
+  - [Index Documentation](#index-documentation)
+  - [Important](#important)
+  - [Meeting preparations](#meeting-preparations)
+  - [Meeting rapports](#meeting-rapports)
+  - [Data provide bye the client](#data-provide-bye-the-client)
+  - [Retrospective](#retrospective)
 
 
 ## Important
@@ -29,3 +34,6 @@
 - [prices](./images/Data_prices.png)
 - [Small bread icons](./images/Icons_bread_small.png)
 - [Big bread icons](./images/Icons_bread_big.png)
+
+## Retrospective
+- [Retro sprint 1](./Retrospective/Retro_sprint_1_redo.md)
