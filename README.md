@@ -41,3 +41,4 @@
 
 ## Standup
 - [Standup 24-10-2024](./Standup/Standup_24-10-2024.md)
+- [Standup 06-11-2024](./Standup/Standup_06-11-2024.md)
