@@ -7,7 +7,6 @@
 - [Documentation](#index-documentation)
 
 ## Index Documentation
-- [Bakkerij 2](#bakkerij-2)
   - [Index](#index)
   - [Index Documentation](#index-documentation)
   - [Important](#important)
