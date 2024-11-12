@@ -28,3 +28,26 @@ In our context, "done" means that an issue is fully completed and meets the foll
 - Unnecessary console.logs are deleted
 
 With this approach, we ensure that every backend issue meets high standards for quality, consistency, and usability before it is considered "done."
+
+## Definition of Done - Frontend with React and Material UI
+In our context, "done" means that an issue is fully completed and meets the following criteria:
+- Solution and Implementation by the Developer
+- The developer has fully resolved the issue and implemented the related React components according to the specifications of that issue.
+- Components make efficient use of Material UI and match the overall design and theme of the application.
+- All new functionalities are responsive and tested across different screen sizes (desktop, tablet, and mobile) for optimal user experience.
+- Review and Testing by a Team Member
+- Another team member responsible for the issue reviews the code.
+- The implementation is assessed for consistency, styling, and use of Material UI principles (e.g., theme integration, sx styling, and component choices).
+- Unit tests are written for key component functionalities, ensuring correct rendering, including edge cases.
+- Incorporating Feedback
+- Any feedback from the review and testing phase is addressed.
+- The team member modifies the code to resolve bugs or inconsistencies and ensures that styling and functionality meet the desired user experience.
+- UI/UX Validation and Consistency
+- The interface and UX are checked to ensure that components are consistent with the overall application design.
+- Material UI themes (such as color, typography, and spacing) are applied consistently within components.
+- Interactions and transitions are verified for usability and performance.
+- Accessibility and SEO Check
+- All new elements meet basic accessibility requirements, including correct use of ARIA labels, sufficient color contrast, and support for keyboard navigation.
+- All components and pages are tested for SEO requirements, such as the use of semantic HTML tags (e.g., header, footer, main) and correct heading structures.
+
+With this approach, we ensure that every frontend issue in React and Material UI meets high standards for quality, consistency, and usability before it is considered "done."
