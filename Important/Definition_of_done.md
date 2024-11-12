@@ -19,3 +19,12 @@ In our context, "done" means that an issue is fully completed and meets the foll
  
  
 With this approach, we ensure that every infra issue meets high standards for quality, consistency, and usability before it is considered "done."
+
+## Definition of Done - Backend
+In our context, "done" means that an issue is fully completed and meets the following criteria:
+- That there are test where needed
+- Proper documentation has been written if required 
+- The code has been reviewed, tested and run by another developer of the team
+- Unnecessary console.logs are deleted
+
+With this approach, we ensure that every backend issue meets high standards for quality, consistency, and usability before it is considered "done."
