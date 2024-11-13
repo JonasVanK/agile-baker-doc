@@ -41,3 +41,10 @@
 ## Standup
 - [Standup 24-10-2024](./Standup/Standup_24-10-2024.md)
 - [Standup 06-11-2024](./Standup/Standup_06-11-2024.md)
+
+## Feedback
+- [Feedback 23-10](./Feedback/Feedback_23-10-2024.md)
+- [Feedback 13-11](./Feedback/Feedback_13-11-2024.md)
+
+## Sprint Goal 
+- [Sprint 3](./Sprint%20Goals/Sprint_3.md)
