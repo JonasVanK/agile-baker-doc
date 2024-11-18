@@ -21,6 +21,7 @@
 - [Coding style](./Important/Coding_style_document.md)
 - [Contact details](./Important/Contact_details.md)
 - [Definition of done](./Important/Definition_of_done.md)
+- [Rules](./Important/rules.md)
 - [Version numbering](./Important/Version_numbering.md)
 ## Meeting preparations
 - [Meeting preparation(1) 03-10](./Meeting/Preparation/Meeting_preparation_1_03-10.md)

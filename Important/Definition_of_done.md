@@ -1,10 +1,12 @@
 # Definition of done
 In onze context betekent 'done' dat een issue volledig is afgerond volgens de volgende
 stappen:
-1. De Developer heeft het issue opgelost en de bijbehorende code
-   geïmplementeerd.
-1. Een ander groepslid, die de verantwoordelijkheid heeft over het issue, beoordeelt
-   en test de implementatie door middel van unit testen.
+
+1. ALs er een documentatie label bijstaat dan moet er documentatie geschreven worden
+1. De Developer heeft de issue opgelost en de bijbehorende code geïmplementeerd.
+1. Als de issue klaar is post de issue met de nodige branch in discord
+1. Als de issue klaar is verplaats deze issue naar awaiting review Label.
+1. Het groepslid, die de verantwoordelijkheid heeft over de issue, beoordeelt en test de implementatie door middel van unit testen.
 1. Eventuele feedback uit deze testfase is verwerkt en opnieuw geïmplementeerd.
 
 Met deze aanpak zorgen we ervoor dat de kwaliteit van de implementatie gewaarborgd is
@@ -16,7 +18,6 @@ In our context, "done" means that an issue is fully completed and meets the foll
 - Proper documentation has been written if required 
 - If the change is something to do with a deployment then that deployment should be able to run without problems 
 - If we want to deploy to AWS then the issue can only be closed if the representitave branch has been merged and with that tested
- 
  
 With this approach, we ensure that every infra issue meets high standards for quality, consistency, and usability before it is considered "done."
 
