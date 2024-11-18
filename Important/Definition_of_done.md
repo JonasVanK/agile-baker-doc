@@ -5,6 +5,7 @@ stappen:
 1. ALs er een documentatie label bijstaat dan moet er documentatie geschreven worden
 1. De Developer heeft de issue opgelost en de bijbehorende code geïmplementeerd.
 1. Als de issue klaar is post de issue met de nodige branch in discord
+1. Als de issue klaar is verplaats deze issue naar awaiting review Label.
 1. Het groepslid, die de verantwoordelijkheid heeft over de issue, beoordeelt en test de implementatie door middel van unit testen.
 1. Eventuele feedback uit deze testfase is verwerkt en opnieuw geïmplementeerd.
 
