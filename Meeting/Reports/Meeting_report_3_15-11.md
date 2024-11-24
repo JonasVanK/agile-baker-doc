@@ -10,7 +10,7 @@
     - vuilbakje voor biljetten/muntstukken te verwijderen
         - alle briefjes en muntstukken tonen bij teruggave
         - "heb ik niet meer" is goed voor de implementatie van de biljetten calculator
-        - Payconiq icoon groter maken wanneer op gedrukt is
+        - Payconiq qr code groter maken wanneer er op gedrukt wordt
         -goed systeem waar snel mee gewerkt gaat worden. en direct mee weg zal zijn.
 
 ## Usertest2
