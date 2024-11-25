@@ -15,19 +15,22 @@
   - [Retrospective](#retrospective)
   - [Standup](#standup)
 
-
 ## Important
 - [Coding style](./Important/Coding_style_document.md)
 - [Contact details](./Important/Contact_details.md)
 - [Definition of done](./Important/Definition_of_done.md)
 - [Rules](./Important/rules.md)
 - [Version numbering](./Important/Version_numbering.md)
+
 ## Meeting preparations
 - [Meeting preparation(1) 03-10](./Meeting/Preparation/Meeting_preparation_1_03-10.md)
 - [Meeting preparation(2) 16-10](./Meeting/Preparation/Meeting_preparation_2_16-10.md)
+- [Meeting preparation(3) 15-11](./Meeting/Preparation/Meeting_preparation_3_15-11.md)
+
 ## Meeting rapports
 - [Meeting rapport(1) 03-10](./Meeting/Reports/Meeting_report_1_03-10.md)
 - [Meeting rapport(2) 16-10](./Meeting/Reports/Meeting_report_2_16-10.md)
+- [Meeting rapport(3) 15-11](./Meeting/Reports/Meeting_report_3_15-11.md)
 
 ## Data provide bye the client
 - [external orders](./images/Data_orders.png)
