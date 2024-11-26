@@ -8,7 +8,11 @@
 - Cash of payconiq pagina maken
 
 ## backend
-- 
+- Post afwerken (default order)
+- Put order 
+- Validators
+- Get to typeorm zodat er geen raw queries meer in de backend zitten
+
 
 ## infra
 - AWS environment opzetten (eindelijk credentials!!!)
