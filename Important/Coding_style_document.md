@@ -191,3 +191,128 @@ export const LandingPage = () => {
     );
 };
 ```
+
+
+# Backend
+
+## General Guidelines
+- **Language:** Use TypeScript for all backend development.
+- **Framework:** Express.js is used as the main web framework.
+- **Database ORM:** Use TypeORM for database interactions, migrations, and seeders.
+- **Version Control:** Follow Git workflows and commit frequently with meaningful messages.
+- **Code Linting:** Use ESLint with recommended settings for TypeScript.
+- **Code Formatting:** Use Prettier for consistent formatting.
+
+## Naming Conventions
+- **Files:** Use kebab-case for file names (e.g., user-controller.ts, auth-service.ts).
+- **Classes:** Use PascalCase for class names (e.g., UserController, AuthService).
+- **Variables and Functions:** Use camelCase (e.g., getUserData, isAuthenticated).
+- **Constants:** Use UPPER_SNAKE_CASE for constants (e.g., DEFAULT_TIMEOUT).
+
+## TypeScript Standards
+### type Definitions
+- Use explicit types for variables, function parameters, and return values.
+- Prefer interfaces over types for defining object shapes unless union types are required.
+```js
+interface User {
+    id: number;
+    name: string;
+    email: string;
+}
+
+const getUserById = (id: number): User => {
+    // ...
+};
+```
+
+### Modules
+- Use ES6 modules (import and export) instead of CommonJS.
+```js
+import express from 'express';
+export const app = express();
+```
+
+### Error Handling
+- Use try-catch blocks for async operations.
+- Create a centralized error-handling middleware.
+```js
+app.use((err, req, res, next) => {
+    console.error(err.message);
+    res.status(500).json({ error: 'Internal Server Error' });
+});
+```
+
+## TypeORM Standards
+### Entities
+- Define entities in the src/entities folder.
+Use decorators to map entity fields to database columns.
+```js
+import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+
+@Entity('users')
+export class User {
+    @PrimaryGeneratedColumn()
+    id: number;
+
+    @Column({ type: 'varchar', length: 255 })
+    name: string;
+
+    @Column({ type: 'varchar', unique: true })
+    email: string;
+}
+```
+
+### Migrations
+- Store migration files in the src/migrations folder.
+- Use meaningful names for migration files (e.g., CreateUsersTable).
+- Always test migrations before committing.
+
+### Seeders
+- Write seed scripts in the src/seeders folder.
+- Use direct repository or query builder methods to insert data.
+```js
+import { getRepository } from 'typeorm';
+import { User } from '../entities/User';
+
+export const seedUsers = async () => {
+    const userRepository = getRepository(User);
+
+    await userRepository.save([
+        { name: 'John Doe', email: 'john.doe@example.com' },
+        { name: 'Jane Doe', email: 'jane.doe@example.com' },
+    ]);
+};
+```
+
+## Coding Practices
+- **Modularity:** Keep functions and modules small and focused on a single responsibility.
+- **Documentation:** Use JSDoc for function and class documentation.
+```js
+/**
+ * Get all users from the database.
+ * @returns {Promise<User[]>} Array of users
+ */
+const getAllUsers = async (): Promise<User[]> => {
+    // ...
+};
+```
+- **Environment Variables:** Store sensitive configuration in .env files and load them using dotenv.
+```js
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const PORT = process.env.PORT || 3000;
+```
+## Testing
+- Use Jest for writing unit and integration tests.
+- Store tests in a tests folder with a similar structure to src.
+- Write tests for all critical functionality.
+```js
+describe('User Service', () => {
+    it('should create a new user', async () => {
+        const user = await createUser({ name: 'Test User', email: 'test@example.com' });
+        expect(user).toHaveProperty('id');
+    });
+});
+```
