@@ -204,7 +204,7 @@ export const LandingPage = () => {
 - **Code Formatting:** Use Prettier for consistent formatting.
 
 ## Naming Conventions
-- **Files:** Use kebab-case for file names (e.g., user-controller.ts, auth-service.ts).
+- **Files:** Use camelCase for file names (e.g., defaultOrderResolver.ts, orderEntity.ts).
 - **Classes:** Use PascalCase for class names (e.g., UserController, AuthService).
 - **Variables and Functions:** Use camelCase (e.g., getUserData, isAuthenticated).
 - **Constants:** Use UPPER_SNAKE_CASE for constants (e.g., DEFAULT_TIMEOUT).
