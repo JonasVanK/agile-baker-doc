@@ -41,6 +41,9 @@
 
 ## Retrospective
 - [Retro sprint 1](./Retrospective/Retro_sprint_1_redo.md)
+- [Retro sprint 2](./Retrospective/Retro_6-11-24.md)
+- [Retro sprint 3](./Retrospective/Retro_9-12-24.md)
+- [Retro sprint 4](./Retrospective/Retro_7-01-25.md)
 
 ## Standup
 - [Standup 24-10-2024](./Standup/Standup_24-10-2024.md)
