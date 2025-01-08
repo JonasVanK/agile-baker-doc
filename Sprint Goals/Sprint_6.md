@@ -7,6 +7,6 @@
 ## Backend
 
 
-## Ifnfra
+## Infra
 - Slim down AWS price
 - Code cleanup
