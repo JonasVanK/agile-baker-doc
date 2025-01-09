@@ -5,7 +5,9 @@
 - Algemeen alles afwerken als eindproduct
 
 ## Backend
-
+- Alle deletes
+- De put van orders
+- Zorgen dat een cron job wordt opgezet om van default orders, orders te maken
 
 ## Infra
 - Slim down AWS price
