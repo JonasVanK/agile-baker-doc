@@ -8,6 +8,7 @@
 - Alle deletes
 - De put van orders
 - Zorgen dat een cron job wordt opgezet om van default orders, orders te maken
+- File upload
 
 ## Infra
 - Slim down AWS price
