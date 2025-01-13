@@ -64,3 +64,5 @@
 ## Sprint Goal 
 - [Sprint 3](./Sprint%20Goals/Sprint_3.md)
 - [Sprint 4](./Sprint%20Goals/Sprint_4.md)
+- [Sprint 5](./Sprint%20Goals/Sprint_5.md)
+- [Sprint 6](./Sprint%20Goals/Sprint_6.md)
