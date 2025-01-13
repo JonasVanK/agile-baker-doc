@@ -56,6 +56,7 @@
 - [Standup 19-11-2024](./Standup/Standup_19-11-2024.md)
 - [Standup 02-12-2024](./Standup/Standup_02-12-2024.md)
 - [Standup 18-12-2024](./Standup/Standup_18-12-2024.md)
+- [Standup 08-01-2025](./Standup/Standup_08-01-2025.md)
 
 ## Feedback
 - [Feedback 23-10](./Feedback/Feedback_23-10-2024.md)
