@@ -1,4 +1,4 @@
-# Sprint goals sprint 4
+# Sprint goals sprint 6
 ## Frontend
 - Styling finetunen en verbeteren waar nodig
 - Features afwerken
