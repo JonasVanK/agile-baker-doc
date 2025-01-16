@@ -23,4 +23,3 @@ deploy_to_plesk:
     - scp -o StrictHostKeyChecking=no -r ./build/* $PLESK_SSH_USERNAME@cloudplesk02.ikdoeict.be:$PLESK_DIRECTORY
   rules:
     - if: $CI_COMMIT_BRANCH == 'main'
-    - when: always

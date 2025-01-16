@@ -1,5 +1,14 @@
 # Bakkerij 2
 
+## Inleiding
+
+Voor de bakkerij van vzw Kompas wordt er een gebruiksvriendelijk bestel- en kassasysteem ontwikkeld.
+De bakkerij speelt een belangrijke rol binnen de organisatie, omdat het niet alleen brood maakt voor buurtbewoners en de eigen sites, maar ook als werkplek dient voor mensen met een verstandelijke beperking.
+Momenteel verloopt het winkelproces niet optimaal, wat regelmatig leidt tot fouten. Hierdoor moet de bakker, ondanks zijn verantwoordelijkheden in de bakkerij, vaak bijspringen in de winkel. 
+Om deze problemen aan te pakken, wordt een nieuw bestel- en kassasysteem ontwikkeld dat gebruiksvriendelijk, betrouwbaar en afgestemd is op de specifieke behoeften van de organisatie. Het systeem zal ervoor zorgen dat de medewerkers in de winkel zelfstandiger kunnen werken, waardoor de bakker zich beter kan focussen op zijn kernactiviteiten. Daarnaast zal het systeem bijdragen aan een betere klantervaring door een vlottere en nauwkeurigere afhandeling van bestellingen.
+Op vraag van de klant zal het systeem worden ontwikkeld als een webapp. Hierbij wordt Node.js en Express gebruikt voor de backend, React en Material UI voor de frontend, en PostgreSQL als database.
+
+
 ## Index 
 - [Backend](https://gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/backend/-/blob/dev/README.md?ref_type=heads)
 - [Frontend](https://gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/-/blob/dev/README.md?ref_type=heads)
@@ -8,6 +17,7 @@
 
 ## Index Documentation
 - [Bakkerij 2](#bakkerij-2)
+  - [Inleiding](#inleiding)
   - [Index](#index)
   - [Index Documentation](#index-documentation)
   - [Important](#important)
