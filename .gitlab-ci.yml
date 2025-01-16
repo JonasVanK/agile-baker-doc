@@ -1,0 +1,26 @@
+variables:
+  NODE_IMAGE: node:23.1.0
+  RUNNER_TAG: "bakkerijRunner"
+  
+deploy_to_plesk:
+  stage: deploy
+  image: $NODE_IMAGE
+  tags:
+    - $RUNNER_TAG
+  script:
+    - 'command -v ssh-agent >/dev/null || (apt-get update -y && apt-get install openssh-client -y )'
+    - eval $(ssh-agent -s)
+    - echo $PLESK_SSH_KEY > id_ed25519Base64
+    - openssl enc -base64 -d -in id_ed25519Base64 > id_ed25519
+    - chmod 400 id_ed25519
+    - ssh-add id_ed25519
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - cd bakkerij2Documentation
+    - npm install
+    - npm run build
+    - ssh -o StrictHostKeyChecking=no $PLESK_SSH_USERNAME@cloudplesk02.ikdoeict.be "rm -rf $PLESK_DIRECTORY*"
+    - scp -o StrictHostKeyChecking=no -r ./build/* $PLESK_SSH_USERNAME@cloudplesk02.ikdoeict.be:$PLESK_DIRECTORY
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'main'
+    - when: always
