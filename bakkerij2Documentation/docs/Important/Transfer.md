@@ -41,47 +41,47 @@ Voor het effectief verwijderen van een omgeving zal men een terminal moeten open
 ## Deployment
 
 ### Opzetten https op aws loadbalancers met certbot
-Voor het opzetten van https op de aws loadbalancers zijn er een aantal stappen nodig.
+Volg de onderstaande stappen om HTTPS op de AWS load balancers in te stellen:
 
-1. Als eerste moet er een ec2 instance zijn waarop certbot kan runnen (In de huidige situatie zijn er voor zowel production als voor staging al ec2 instances voorzien)
+1. Zorg ervoor dat er een EC2-instance beschikbaar is waarop Certbot kan draaien. (In de huidige situatie zijn er al EC2-instances voorzien voor zowel productie als staging.)
 
 ![Certbot instances](../images/Certbot_instances.png)
 
-2. Zorg dat er aan de instance waarmee je verbinding wilt maken een ssh keypair hangt. Dit kun je aanpassen of toevoegen zoals uitgelegd in deze aws tutorial: [Add or replace a public key on your Linux instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/replacing-key-pair.html). Het huidige keypair kan aangevraagd worden aan Pjotr Brunain via: [pjotr.brunain@student.odisee.be](mailto:pjotr.brunain@student.odisee.be).
+2. Zorg ervoor dat er een SSH-keypair aan de EC2-instance is gekoppeld waarmee je verbinding wilt maken. Pas het keypair aan of voeg het toe volgens de instructies in de AWS-tutorial: [Add or replace a public key on your Linux instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/replacing-key-pair.html). Het huidige keypair kan aangevraagd worden bij Pjotr Brunain via: [pjotr.brunain@student.odisee.be](mailto:pjotr.brunain@student.odisee.be).
 
-3. Zorg dat de instance van de environment die je wilt vernieuwen aanstaat en noteer het PRIVAAT ip adres van deze instance.
+3. Zorg ervoor dat de EC2-instance van de gewenste omgeving actief is en noteer het privé-IP-adres van deze instance.
 
 ![Privaat IP adres](../images/Private_Ip_Address.png)
 
-4. Hierna ga je naar de Target Groups tab waar je de specifieke target group waarvan je het certificaat wilt verniewen / wilt aanmaken aanklikt.
+4. Navigeer naar de Target Groups tab in de AWS-console en selecteer de specifieke target group waarvoor je het certificaat wilt vernieuwen of aanmaken.
 
 ![Target group location](../images/TG_Location.png)
 ![Target group selection](../images/TG_Selection.png)
 
-5. In dit paneel ga je eventuele registered targets deregisteren, en de ec2 instance waarvan we het privaat ip adres hierboven bijgehouden hebben registeren.
+5. Deregistreer de bestaande geregistreerde targets in deze target group en registreer de EC2-instance met het eerder genoteerde privé-IP-adres.
 
 ![Target group panel](../images/TG_Panel.png)
 ![Target group register panel](../images/TG_Register_Panel.png)
 
-6. Maak verbinding met de juiste ec2 instance via ssh en run volgende commando's om een nieuw certificaat te genereren of te vernieuwen en te importeren in aws acm:
+6. Maak verbinding met de juiste EC2-instance via SSH en voer de volgende commando’s uit om een nieuw certificaat te genereren of te vernieuwen, en dit certificaat in AWS ACM te importeren:
 ```sh
 sudo /opt/certbot/bin/certbot certonly --apache -d <Gewenste url>
 sudo aws acm import-certificate --certificate fileb:///etc/letsencrypt/live/<Gewenste url>/cert.pem --certificate-chain fileb:///etc/letsencrypt/live/<Gewenste url>/fullchain.pem --private-kay fileb:///etc/letsencrypt/live/<Gewenste url>/privkey.pem
 ```
 
-7. Na vorige stap kan de ec2 instance afgesloten worden
-8. Deregister de ec2 instance van de Target group waar we hem daarnet aan toegevoegd hebben.
-9. Ga naar de loadbalancers en selecteer de correcte loadbalancer.
+7. Sluit de EC2-instance af zodra het certificaat is vernieuwd of aangemaakt.
+8. Deregistreer de EC2-instance van de target group waaraan deze zojuist werd toegevoegd.
+9. Navigeer naar de load balancers en selecteer de juiste load balancer.
 
 ![alt text](../images/LB_Location.png)
 ![alt text](../images/LB_Selection.png)
 
-10. Selecteer de https listener.
+10. Selecteer de HTTPS Listener.
 
 ![alt text](../images/LB_Listeners.png)
 
-11. Klik op de certificates tab op de change default knop.
+11. Klik op de Certificates tab en selecteer de Change Default knop.
 
 ![alt text](../images/LB_Certificates.png)
 
-12. Selecteer het juist aangemaakte certificaat en save as default.
+12. Selecteer het juiste certificaat dat je zojuist hebt aangemaakt en stel dit in als standaard.
