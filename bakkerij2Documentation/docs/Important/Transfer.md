@@ -178,5 +178,19 @@ sudo /opt/certbot/bin/certbot certonly --apache -d <Gewenste url>
 sudo aws acm import-certificate --certificate fileb:///etc/letsencrypt/live/<Gewenste url>/cert.pem --certificate-chain fileb:///etc/letsencrypt/live/<Gewenste url>/fullchain.pem --private-kay fileb:///etc/letsencrypt/live/<Gewenste url>/privkey.pem
 ```
 
-7. 
+7. Na vorige stap kan de ec2 instance afgesloten worden
+8. Deregister de ec2 instance van de Target group waar we hem daarnet aan toegevoegd hebben.
+9. Ga naar de loadbalancers en selecteer de correcte loadbalancer.
 
+![alt text](../images/LB_Location.png)
+![alt text](../images/LB_Selection.png)
+
+10. Selecteer de https listener.
+
+![alt text](../images/LB_Listeners.png)
+
+11. Klik op de certificates tab op de change default knop.
+
+![alt text](../images/LB_Certificates.png)
+
+12. Selecteer het juist aangemaakte certificaat en save as default.
