@@ -40,7 +40,7 @@ Voor het effectief verwijderen van een omgeving zal men een terminal moeten open
 
 ## Deployment
 
-### Opzetten https op aws loadbalancers met certbot
+### Opzetten HTTPS op AWS Load Balancers met Certbot
 Volg de onderstaande stappen om HTTPS op de AWS load balancers in te stellen:
 
 1. Zorg ervoor dat er een EC2-instance beschikbaar is waarop Certbot kan draaien. (In de huidige situatie zijn er al EC2-instances voorzien voor zowel productie als staging.)
