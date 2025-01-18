@@ -16,6 +16,11 @@ const sidebars: SidebarsConfig = {
   FinalReport: [
     'index',
     {
+      type: 'doc',
+      label: 'Transfer document',
+      id: 'Important/Transfer'
+    },
+    {
       type: 'category',
       label: 'Important Documents',
       items: [
