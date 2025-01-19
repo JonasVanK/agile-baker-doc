@@ -1,153 +1,269 @@
 # Overdracht
 ## Index
 - [Broncode](#broncode)
-- [Contact gegevens](#contact-gegevens)
-- [Opstelling](#opstelling)
+- [Contactgegevens](#contactgegevens)
+- [Huidige situatie](#huidige-situatie)
+- [Opbouw project](#opbouw-project)
+- [Prijs](#prijs)
+- [Docker](#docker)
+- [services accounts](#services-accounts)
 - [Verwijderen omgeving](#verwijderen-omgeving)
+- [Update omgeving](#update-omgeving)
 - [Aanmaken nieuwe omgeving](#aanmaken-nieuwe-omgeving)
 
 ## Broncode
 De broncode van het project staat op GitLab en is verdeeld over vier repositories:
-- frontend: Bevat de broncode voor de webapp.
+- rontend: Bevat de broncode voor de webapplicatie.
 - backend: Bevat de API en backend-logica.
 - infra: Bevat de infrastructuurcode.
-- documentation: Bevat het ontwikkelproces van het team.
-In alle repositories buiten documentation staat er ook uit leg over de code in
+- documentation: Bevat documentatie over het ontwikkelproces van het team.
+In alle repositories, behalve documentation, staat er ook uitleg over de code.
 ### Branches
-Er wordt gebruikgemaakt van de volgende branches binnen de repositories buiten in documentation:
+Binnen de repositories (behalve documentation) wordt gebruikgemaakt van de volgende branches:
 - dev: Wordt gebruikt voor vroege ontwikkelingsstadia en bevat de meest recente wijzigingen.
 - staging: Een testomgeving die de productieomgeving nabootst. Hier worden wijzigingen getest voordat ze naar production worden gemerged. Deze branch is gekoppeld aan een website die draait op AWS
 - production: De stabiele branch met de volledig geteste en goedgekeurde code. De live productieomgeving draait op AWS.
 
-## Contact gegevens
-Om toegang tot de broncode te krijgen dan kan u tot 15 september terech bij:
+## Contactgegevens
+Om toegang tot de broncode te krijgen kan u tot 15 september terecht bij:
 - Robin Bierten: robin.bierten@student.odisee.be
 - Pjotr Brunain: pjotr.brunain@student.odisee.be
 
 Om later nog toegang te krijgen kan u terecht bij: 
 - Joris Maervoet: joris.maervoet@odisee.be
 
-## Opstelling
-![schema](../images/schema.png)
-De omgeving is gehost op AWS Europa(Paris). Voor een eventueel gebruiker kan men IT dienst vragen om deze voor hen aan te maken. Als men deze gebruiker de toevoegd aan de groep “normale_user_group” dan zou deze de nodig rechten moeten hebben om de infrastructuur opstelling aan te kunnen passen.
-Het project bestaat uit 2 docker containers 1 voor frontend en een voor backend bovedien is er ook nog een database. Bij het builden van de backend container moet de url van frontend worden mee gegeven en de gegevens van de databank. Op dit moment staan er 2 werkende omgevingen online de eerste is staging(https://bakkerij.staging.vzwkompas.be/) en production(https://bakkerij.vzwkompas.be/).
-Deze 2 hebben elks een configuraties bestand(tfstate) maar er is ook een overkoepelende configuratie bestand wat mogelijk maakt om eventueel nog een extra omgeving toe te voegen. Deze 3 bestanden kan men terug vinden in de S3-bucket “vzw-kompas-tfstate” in de respectievelijk folder staging, production of general.
-
-## Verwijderen omgeving 
-
 ## Huidige situatie
-De omgeving is gehost op AWS Europa(Paris). Voor een eventueel gebruiker kan men aan de IT dienst vragen om deze voor hen aan te maken. Als men deze gebruiker toevoegd aan de groep “normale_user_group” dan zou deze de nodig rechten moeten hebben om de infrastructuur opstelling aan te kunnen passen.
+De omgeving is gehost op AWS Europa(Paris). Voor een eventueel gebruiker kan men aan de IT dienst vragen om deze voor hen aan te maken. Als deze gebruiker wordt toevoegd aan de groep “normale_user_group” dan zou deze voldoende rechten moeten hebben om de infrastructuur aan te passen.
+### File upload
+Op dit moment wordt er nog niet gecontroleerd of de bestandsextensie correct is.
 
 ## Opbouw project
-Het project bestaat uit 2 docker containers, 1 voor frontend en een voor backend. Hiernaast is er ook nog een database. 
+Het project bestaat uit twee Docker-containers: één voor de frontend en één voor de backend. Daarnaast is er ook een database.
 
-Bij het builden van de backend container moet de url van frontend worden mee gegeven en de gegevens van de databank. Op dit moment staan er 2 werkende omgevingen online, de eerste is staging(https://bakkerij.staging.vzwkompas.be/) en de tweede is production(https://bakkerij.vzwkompas.be/).
+Momenteel zijn er twee werkende omgevingen online:
 
-Deze 2 omgevingen hebben elk een configuratie bestand(tfstate) maar er is ook een overkoepelend configuratie bestand wat mogelijk maakt om eventueel nog een extra omgeving toe te voegen. Deze 3 bestanden kan men terug vinden in de S3-bucket “vzw-kompas-tfstate” in de respectievelijk folder staging, production of general.
+- Staging: https://bakkerij.staging.vzwkompas.be/
+- Production: https://bakkerij.vzwkompas.be/
+
+Deze twee omgevingen hebben elk een configuratiebestand (tfstate). Daarnaast is er een overkoepelend configuratiebestand, waarmee het mogelijk is om een extra omgeving toe te voegen. Deze drie bestanden zijn te vinden in de S3-bucket vzw-kompas-tfstate, in de respectieve mappen:
+- staging
+- production
+- general
 
 ![schema](../images/schema.png)
 
-## Verwijderen
+## Prijs 
+De prijs per omgeving bedraagd 58.05 USD per maand.
 
-Om een omgeving te verwijderen moet men terraform installeren end het volgend bestand aan maken “main.tf”.
+## Docker
+### Frontend
+Om de frontend-container te maken, moet een .env-bestand worden aangemaakt in de frontend-repository met de volgende inhoud:
+```env
+REACT_APP_API_URL= #backend url
+```
+Gebruik het onderstaande commando in de terminal om de Docker-image te bouwen:
+```bash
+docker build -t $IMAGE_NAME_HTTP --build-arg BRANCH=$CI_COMMIT_BRANCH -f Dockerfile-HTTP .
+```
+- $IMAGE_NAME_HTTP = De naam van de image(zelf te kiezen)
+- $CI_COMMIT_BRANCH = De naam van de omgeving(zelf te kiezen)
+
+
+Push vervolgens de image naar de container registry die gebruikt wordt.
+
+### Backend
+Om deze container te maken moet er een .env file worden aangemaakt in de repository backemd in de folder. 
+```env
+DB_NAME=   # Naam van de database
+DB_USER=   # Gebruikersnaam voor de database
+DB_PASSWORD=  # Wachtwoord voor de database
+DB_HOST=staging.ctmeym2esg1i.eu-west-3.rds.amazonaws.com #verander 'staging' naar de naam van de omgeving
+DB_PORT=5432
+TOKEN_SECRET=  #12 random karaters
+REFRESH_TOKEN_SECRET= #12 random karaters
+PORT=80
+ORIGIN= #url frontend
+DEV_ENV= #naam van de omgeving
+DOC_ORIGIN= #laat leeg
+```
+Gebruik het onderstaande commando in de terminal om de Docker-image te bouwen:
+```bash
+docker build -t $IMAGE_NAME .
+```
+- $IMAGE_NAME = De naam van de image(zelf te kiezen)
+
+Push vervolgens de image naar de container registry die gebruikt wordt.
+
+## services accounts
+In dit project worden verschillende service accounts gebruikt voor de veiligheid t.over deze service accounts is te vinden in de documentatie van de infra-repository onder Service Accounts. De bestanden om de gebruikers aan te maken staan in e infra-repository in de map AWS/Deploy_service_accounts.
+```hcl
+gitlab_key{
+    username = "" # Vul hier de gebruikersnaam in
+    password = "" # Vul hier het wachtwoord in
+}
+region = "eu-west=3"
+version_date = "2012-10-17" #niet aanpassen!
+```
+
+De informatie over de GitLab key kan worden gevonden bij [Access tokens](#access-tokens) 
+
+Om de service accounts aan te maken, voer je de volgende commando's uit in de terminal:
+```bash
+export AWS_ACCESS_KEY_ID=***  
+export AWS_SECRET_ACCESS_KEY=***
+export AWS_DEFAULT_REGION=eu-west-3
+terraform init
+terraform apply
+```
+Uitleg:
+- AWS_ACCESS_KEY_ID: Vul hier de gegenereerde access key ID in.
+- AWS_SECRET_ACCESS_KEY: Vul hier de secret access key uit het CSV-bestand in.
+- AWS_DEFAULT_REGION: Vul hier de regio waar de omgeving draaid in.
+- terraform init: Initialiseert Terraform met de configuratie in main.tf.
+- terraform apply: Voer het commando uit om de infrastructuur te maken of bij te werken:
+
+Let op:
+- Gebruik de access key van een administrator bij de eerste keer uitvoeren van deze stappen.
+- Voor verdere aanpassingen kun je de access key van een IAM_user gebruiken
+
+## Verwijderen omgeving 
+Om een omgeving te verwijderen, moet Terraform geïnstalleerd zijn en het volgende bestand genaamd main.tf worden aangemaakt:
 ```hcl
 terraform { 
 backend "s3" {
     bucket  = "vzw-kompas-tfstate"
-    key     = "***/terraform.tfstate" #verander de *** naar de correcte folder naam 
+    key     = "***/terraform.tfstate" #Vervang *** door de correcte foldernaam
     region  = "eu-west-3"
     encrypt = true
   }
 }
 ```
-Om de omgeving te verwijderen zal er ook een access key nodig zijn. Deze zal de IT-dienst moeten aan maken want de gewone gebruiker kan deze niet aanmaken. 
-Access key aanmaken:
--	Ga naar IAM 
--	Users
--	Selecteer de gebruiker waar men een access key voor wilt
--	Ga naar tab Security credentials
--	Create access key
--	Kies voor de optie “local code”
--	Accepteer de recommendation 
--	Download het CSV bestand
+### Benodigde Toegang
+Voor het verwijderen van een omgeving is een access key nodig. Deze kan niet door een gewone gebruiker worden aangemaakt, maar moet door de IT-dienst worden gegenereerd.
 
-Voor het effectief verwijderen van een omgeving zal men een terminal moeten open doen en naar folder gaan waar de main.tf staat. Ten tweede moet het volgende command worden uit gevoerd.
-``` bash
+Stappen voor het aanmaken van een Access Key:
+1.	Ga naar IAM in het AWS Management Console.
+1.	Klik op Users.
+1.  Selecteer de gebruiker waarvoor je een access key wilt genereren.
+1.	Ga naar de tab Security credentials.
+1.	Klik op Create access key.
+1.	Kies de optie Local code.
+1.	Accepteer de aanbevelingen.
+1.	Download het CSV-bestand met de gegenereerde sleutel.
+
+### Verwijderen van de Omgeving
+Na het verkrijgen van de access key, open je een terminal en navigeer je naar de folder waar het main.tf-bestand staat. Voer vervolgens de volgende commando's uit:
+```bash
 export AWS_ACCESS_KEY_ID=***  
 export AWS_SECRET_ACCESS_KEY=***
 export AWS_DEFAULT_REGION=eu-west-3
 terraform init
 terraform destroy
 ```
-Vervand de *** door de corecte gegevens..
+Uitleg:
+- AWS_ACCESS_KEY_ID: Vul hier de gegenereerde access key ID in.
+- AWS_SECRET_ACCESS_KEY: Vul hier de secret access key uit het CSV-bestand in.
+- AWS_DEFAULT_REGION: Vul hier de regio waar de omgeving draaid in.
+- terraform init: Initialiseert Terraform met de configuratie in main.tf.
+- terraform destroy: Verwijdert de omgeving en bijbehorende infrastructuur
 
 ## Update omgeving
-Als men iets wil aanpassen dan zal men rekening moeten houden met de [Branching strategy](./Branching_strategy.md).
+Wanneer er iets aangepast moet worden, dient men rekening te houden met de [Branching strategy](./Branching_strategy.md).
+
+### Access tokens
+Bij het werken met GitLab moet men rekening houden met de access tokens. Deze tokens hebben een vervaldatum, zodat ze niet onbeperkt actief blijven, wat de veiligheid van het systeem verhoogt. Zodra de tokens vervallen, dienen ze te worden geroteerd.
+
+![Access tokens](../images/access_tokens.png)
+
+#### Deploy_db
+Deze access token wordt gebruikt bij het uitvoeren van migrations en seeders. Als de token vervalt, kan deze worden geroteerd. Na rotatie dient de CI/CD-variabele te worden aangepast zoals beschreven in de [GitLab documentation](https://docs.gitlab.com/ee/ci/variables/).
+- CREDENTIALS_GIT_CLONE
+In deze variabele moet de waard word ingevuld, maar deze moet eerst naar base64 worden gecodeerd:
+- group_93892891_bot_fd57d0d326161b7dbbf93997d1cec853:paswoord  
+#### aws_ecs_container_pull
+Deze access token wordt gebruikt om de image uit de GitLab-register te pullen. Ook hier moet de CI/CD-variabele worden aangepast zoals beschreven in de [GitLab-documentatie](https://docs.gitlab.com/ee/ci/variables/).
+- AWS_ECS_CONTAINER_PULL_GITLAB_USERNAME = group_93892891_bot_64cb7f1d0a3e03e51a3695fb5de8f5c7
+- AWS_ECS_CONTAINER_PULL_GITLAB_PASSWORD = paswoord
+#### prometheus_pipeline_monitoring
+Deze access token wordt gebruikt voor monitoring. Het is niet cruciaal als deze token vervalt, aangezien monitoring alleen mogelijk is vanaf het schoolnetwerk.
 ### Frontend
-Als Er een nieuwe versie van frontend online moet komen dan zal men moeten mergen naar de branche die men wilt update.
+Als er een nieuwe versie van de frontend online moet komen, moet men de wijzigingen mergen naar de branch die men wil bijwerken.
 ### Backend
-Als Er een nieuwe versie van frontend online moet komen dan zal men moeten mergen naar de branche die men wilt update.
-Als de migrations en de seeder opnieuw moeten worden uitgevoerd dan zal me dit handmatig moeten starten in de pipeline van de branch.
-![pipeline button](pipeline_button.png)
-![jobs backens](jobs_backend.png)
-Als men op de create-jump-host run knop duwt dan zullen de migrations en seeders opnieuw gerund.
+Als er een nieuwe versie van de backend online moet komen, moet men de wijzigingen mergen naar de juiste branch.
+Als de migrations en de seeders opnieuw uitgevoerd moeten worden, kan dit handmatig worden gestart in de pipeline van de betreffende branch.
+![pipeline button](../images/pipeline_button.png)
+![jobs backens](../images/jobs_backend.png)
+
+Als men op de "create-jump-host" knop klikt, worden de migrations en seeders opnieuw uitgevoerd op de database.
 ### Infra
-Op de branches staging en develpemont kan men de 3 verschillende terraform jobs die men kan starten.
-![hobs infra](jobs_infra.png) 
-"deploy_general_infrastructure" en "deploy_service_accounts" gaan hetzelfde doen op staging en production.
-"deploy_infrastructure" Gaat de omgeving opzetten voor de despetrefende branch. 
+Op de branches staging en development kan men de drie verschillende Terraform-jobs starten.
+
+![jobs infra](../images/jobs_infra.png) 
+
+- deploy_general_infrastructure en deploy_service_accounts doen hetzelfde op zowel staging als productie.
+- deploy_infrastructure zet de omgeving op voor de specifieke branch.
 
 ## Aanmaken nieuwe omgeving
-Bij elke terrafrom omgeving moet dit commando eerst worden gebruikt met de correcte gegevens.
+Bij elke terrafrom-omgeving moet eerst het onderstaande commando worden uitgevoerd met de juiste gegevens:
 ``` bash
 export AWS_ACCESS_KEY_ID=***  
 export AWS_SECRET_ACCESS_KEY=***
 export AWS_DEFAULT_REGION=eu-west-3
 ```
 ### General infrastructer
-Er moet maar 1 general infratructer zijn dus als er één online is dan moet er geen worden gecreerd.
-Om dit te runnen moeten er 4 variablen worden toegevoegd aan het bestand "terraform.auto.tfvars"
+Er moet maar slecht één general infratructer zijn. Als deze al online is, hoeft er geen nieuwe aangemaakt te worden.
 
-```terraform 
-access_key = ""
-secret_key = ""
-vpc_name= ""
-vpc_cidr_block = ""  //ip-address block dat gaat gebruikt worden
+Om deze omgeving te creëren, moeten vier variabelen worden toegevoegd aan het bestand terraform.auto.tfvars in de  infra-repository, binnen de folder AWS/Deploy_general_infrastructure.
+
+```hcl 
+access_key = "" #access key van een gebruiker die in de group "normale_user_group" zit.
+secret_key = "" #access key van een gebruiker die in de group "normale_user_group" zit.
+vpc_name= ""    
+vpc_cidr_block = ""  #ip-address block dat gaat gebruikt worden
 ```
-Hierna moet men in the terminal de volgende commands doen.
+Hierna moet men in de terminal de volgende commands doen.
 ```bash
 terraform init
 terraform apply
 ```
 
 ### Infrastructure
-
-```terraform 
-access_key = ""
-secret_key = ""
+Om een nieuwe omgeving op te zetten, moet men in de repository infra in de folder AWS/Deploy_infrastructure het bestand terraform.auto.tfvars aanpassen door de volgende variabelen toe te voegen en in te vullen:
+```hcl 
+access_key = "" #access key van een gebruiker die in de group "normale_user_group" zit.
+secret_key = "" #access key van een gebruiker die in de group "normale_user_group" zit.
 region = "eu-west-3"
-db_pass = ""  //ALLe variablen met db moeten dezelfde zijn al bij de docker container van backend
+db_pass = ""  #alle variablen met db moeten dezelfde zijn al bij de docker container van backend
 db_name = ""
 db_user = ""
 db_port = 5432
 subnet_name = ""
-subnet_cidr_block_1 = ""  // moet binnend de cidr block vallen van de general infrastructure
-subnet_cidr_block_2 = ""  // moet binnend de cidr block vallen van de general infrastructure
+subnet_cidr_block_1 = ""  #moet binnend de cidr block vallen van de general infrastructure
+subnet_cidr_block_2 = ""  #moet binnend de cidr block vallen van de general infrastructure
 frontend_port = 80 
 branch_name = ""
 backend_cpu = 256
-backend_image = "registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/backend/***" //veranader de *** naar de correcte container naam
+backend_image = "" #plaats image url van de container hier
 backend_memory = 512
 backend_port = 80
 frontend_cpu = 256
 frontend_memory = 512
-frontend_image = "registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/***" //veranader de *** naar de correcte container naam
+frontend_image = "" #plaats image url van de container hier
 ```
-
+In het bestand main.tf moet staging vervagen worden door dezelfde variabele naam die gebruikt wordt bij de variabele branch_name.
 ```hcl
+  backend "s3" {
+    bucket  = "vzw-kompas-tfstate"
+    key     = "staging/terraform.tfstate" # staging moet worden veranderd
+    region  = "eu-west-3"
+    encrypt = true
+  }
 ```
-
-## Deployment
+Daarna moeten de volgende commando’s in de terminal uitgevoerd worden:
+```bash
+terraform init
+terraform apply
+```
 
 ### Opzetten HTTPS op AWS Load Balancers met Certbot
 Volg de onderstaande stappen om HTTPS op de AWS load balancers in te stellen:
