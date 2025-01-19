@@ -1,23 +1,41 @@
 # Overdracht
 ## Index
-- [Broncode](#broncode)
-- [Contactgegevens](#contactgegevens)
-- [Huidige situatie](#huidige-situatie)
-- [Opbouw project](#opbouw-project)
-- [Prijs](#prijs)
-- [Docker](#docker)
-- [services accounts](#services-accounts)
-- [Verwijderen omgeving](#verwijderen-omgeving)
-- [Update omgeving](#update-omgeving)
-- [Aanmaken nieuwe omgeving](#aanmaken-nieuwe-omgeving)
+- [Overdracht](#overdracht)
+  - [Index](#index)
+  - [Broncode](#broncode)
+    - [Branches](#branches)
+  - [Contactgegevens](#contactgegevens)
+  - [Huidige situatie](#huidige-situatie)
+    - [File upload](#file-upload)
+  - [Opbouw project](#opbouw-project)
+  - [Prijs](#prijs)
+  - [Dockerconfiguratie](#dockerconfiguratie)
+    - [Frontend](#frontend)
+    - [Backend](#backend)
+  - [Serviceaccounts](#serviceaccounts)
+  - [Verwijderen omgeving](#verwijderen-omgeving)
+    - [Benodigde Toegang](#benodigde-toegang)
+    - [Verwijderen van de Omgeving](#verwijderen-van-de-omgeving)
+  - [Update omgeving](#update-omgeving)
+    - [Access tokens](#access-tokens)
+      - [Deploy\_db](#deploy_db)
+      - [aws\_ecs\_container\_pull](#aws_ecs_container_pull)
+      - [prometheus\_pipeline\_monitoring](#prometheus_pipeline_monitoring)
+    - [Frontend en Backend](#frontend-en-backend)
+    - [Infra](#infra)
+  - [Aanmaken nieuwe omgeving](#aanmaken-nieuwe-omgeving)
+    - [General infrastructure](#general-infrastructure)
+    - [Infrastructure](#infrastructure)
+    - [Opzetten HTTPS op AWS Load Balancers met Certbot](#opzetten-https-op-aws-load-balancers-met-certbot)
 
 ## Broncode
-De broncode van het project staat op GitLab en is verdeeld over vier repositories:
-- rontend: Bevat de broncode voor de webapplicatie.
+De broncode van het project bevindt zich in GitLab en is onderverdeeld in vier repositories:
+- frontend: Bevat de broncode voor de webapplicatie.
 - backend: Bevat de API en backend-logica.
 - infra: Bevat de infrastructuurcode.
 - documentation: Bevat documentatie over het ontwikkelproces van het team.
-In alle repositories, behalve documentation, staat er ook uitleg over de code.
+  
+In alle repositories, behalve documentation, is er aanvullende uitleg over de code.
 ### Branches
 Binnen de repositories (behalve documentation) wordt gebruikgemaakt van de volgende branches:
 - dev: Wordt gebruikt voor vroege ontwikkelingsstadia en bevat de meest recente wijzigingen.
@@ -25,27 +43,27 @@ Binnen de repositories (behalve documentation) wordt gebruikgemaakt van de volge
 - production: De stabiele branch met de volledig geteste en goedgekeurde code. De live productieomgeving draait op AWS.
 
 ## Contactgegevens
-Om toegang tot de broncode te krijgen kan u tot 15 september terecht bij:
+Voor toegang tot de broncode kunt u tot 15 september contact opnemen met:
 - Robin Bierten: robin.bierten@student.odisee.be
 - Pjotr Brunain: pjotr.brunain@student.odisee.be
 
-Om later nog toegang te krijgen kan u terecht bij: 
+Na deze datum kunt u terecht bij:
 - Joris Maervoet: joris.maervoet@odisee.be
 
 ## Huidige situatie
-De omgeving is gehost op AWS Europa(Paris). Voor een eventueel gebruiker kan men aan de IT dienst vragen om deze voor hen aan te maken. Als deze gebruiker wordt toevoegd aan de groep “normale_user_group” dan zou deze voldoende rechten moeten hebben om de infrastructuur aan te passen.
+De projectomgevingen zijn gehost op AWS Europa (Parijs). Nieuwe gebruikers kunnen via de IT-dienst de benodigde toegang verkrijgen. Indien de gebruiker wordt toegevoegd aan de groep “normale_user_group”, beschikt deze over voldoende rechten om de infrastructuur aan te passen.
 ### File upload
-Op dit moment wordt er nog niet gecontroleerd of de bestandsextensie correct is.
+Momenteel wordt er geen controle uitgevoerd op de bestandsextensie bij het uploaden van bestanden.
 
 ## Opbouw project
-Het project bestaat uit twee Docker-containers: één voor de frontend en één voor de backend. Daarnaast is er ook een database.
+Het project bestaat uit twee Docker-containers: één voor de frontend en één voor de backend. Daarnaast is er een database.
 
-Momenteel zijn er twee werkende omgevingen online:
+Momenteel zijn er twee werkende omgevingen:
 
 - Staging: https://bakkerij.staging.vzwkompas.be/
 - Production: https://bakkerij.vzwkompas.be/
 
-Deze twee omgevingen hebben elk een configuratiebestand (tfstate). Daarnaast is er een overkoepelend configuratiebestand, waarmee het mogelijk is om een extra omgeving toe te voegen. Deze drie bestanden zijn te vinden in de S3-bucket vzw-kompas-tfstate, in de respectieve mappen:
+Deze omgevingen hebben elk een apart configuratiebestand (tfstate). Daarnaast is er een overkoepelend configuratiebestand, waarmee het mogelijk is om extra omgevingen toe te voegen. De drie configuratiebestanden zijn beschikbaar in de S3-bucket vzw-kompas-tfstate in de respectieve mappen:
 - staging
 - production
 - general
@@ -53,27 +71,27 @@ Deze twee omgevingen hebben elk een configuratiebestand (tfstate). Daarnaast is 
 ![schema](../images/schema.png)
 
 ## Prijs 
-De prijs per omgeving bedraagd 58.05 USD per maand.
+De prijs per omgeving bedraagd ongeveer 58.05 USD per maand.
 
-## Docker
+## Dockerconfiguratie
 ### Frontend
-Om de frontend-container te maken, moet een .env-bestand worden aangemaakt in de frontend-repository met de volgende inhoud:
-```env
+Om de frontend-container te bouwen, dient een .env-bestand te worden aangemaakt in de frontend-repository met de volgende inhoud:
+```bash
 REACT_APP_API_URL= #backend url
 ```
-Gebruik het onderstaande commando in de terminal om de Docker-image te bouwen:
+Gebruik het volgende commando in de terminal om de Docker-image te bouwen:
 ```bash
 docker build -t $IMAGE_NAME_HTTP --build-arg BRANCH=$CI_COMMIT_BRANCH -f Dockerfile-HTTP .
 ```
-- $IMAGE_NAME_HTTP = De naam van de image(zelf te kiezen)
-- $CI_COMMIT_BRANCH = De naam van de omgeving(zelf te kiezen)
+- $IMAGE_NAME_HTTP = De naam van de image (kan door uzelf worden gekozen).
+- $CI_COMMIT_BRANCH = De naam van de omgeving (kan door uzelf worden gekozen).
 
 
-Push vervolgens de image naar de container registry die gebruikt wordt.
+Push de image vervolgens naar de gebruikte container registry.
 
 ### Backend
-Om deze container te maken moet er een .env file worden aangemaakt in de repository backemd in de folder. 
-```env
+Om de backend-container te bouwen, dient een .env-bestand aangemaakt te worden in de backend-repository in de desbetreffende folder met de volgende inhoud:
+```bash
 DB_NAME=   # Naam van de database
 DB_USER=   # Gebruikersnaam voor de database
 DB_PASSWORD=  # Wachtwoord voor de database
@@ -86,16 +104,18 @@ ORIGIN= #url frontend
 DEV_ENV= #naam van de omgeving
 DOC_ORIGIN= #laat leeg
 ```
-Gebruik het onderstaande commando in de terminal om de Docker-image te bouwen:
+Gebruik het volgende commando in de terminal om de Docker-image te bouwen:
 ```bash
 docker build -t $IMAGE_NAME .
 ```
-- $IMAGE_NAME = De naam van de image(zelf te kiezen)
+- $IMAGE_NAME = De naam van de image (kan door uzelf worden gekozen).
 
-Push vervolgens de image naar de container registry die gebruikt wordt.
+Push de image vervolgens naar de gebruikte container registry.
 
-## services accounts
-In dit project worden verschillende service accounts gebruikt voor de veiligheid t.over deze service accounts is te vinden in de documentatie van de infra-repository onder Service Accounts. De bestanden om de gebruikers aan te maken staan in e infra-repository in de map AWS/Deploy_service_accounts.
+## Serviceaccounts
+Dit project maakt gebruik van verschillende serviceaccounts ter verhoging van de beveiliging. De documentatie over deze serviceaccounts is beschikbaar in de infra-repository onder "Service Accounts". De bestanden om de gebruikers aan te maken bevinden zich in de map AWS/Deploy_service_accounts van de infra-repository.
+
+Voor het deployen van de serviceaccounts moeten enkele variabelen worden ingevuld in het configuratiebestand. Hieronder vindt u een voorbeeld van de benodigde variabelen:
 ```hcl
 gitlab_key{
     username = "" # Vul hier de gebruikersnaam in
@@ -107,7 +127,7 @@ version_date = "2012-10-17" #niet aanpassen!
 
 De informatie over de GitLab key kan worden gevonden bij [Access tokens](#access-tokens) 
 
-Om de service accounts aan te maken, voer je de volgende commando's uit in de terminal:
+De volgende commando's kunnen gebruikt worden voor het aanmaken van serviceaccounts:
 ```bash
 export AWS_ACCESS_KEY_ID=***  
 export AWS_SECRET_ACCESS_KEY=***
@@ -127,7 +147,9 @@ Let op:
 - Voor verdere aanpassingen kun je de access key van een IAM_user gebruiken
 
 ## Verwijderen omgeving 
-Om een omgeving te verwijderen, moet Terraform geïnstalleerd zijn en het volgende bestand genaamd main.tf worden aangemaakt:
+
+Om een omgeving te verwijderen, moet Terraform geïnstalleerd zijn en het volgende bestand genaamd main.tf bestaan:
+
 ```hcl
 terraform { 
 backend "s3" {
@@ -152,7 +174,7 @@ Stappen voor het aanmaken van een Access Key:
 1.	Download het CSV-bestand met de gegenereerde sleutel.
 
 ### Verwijderen van de Omgeving
-Na het verkrijgen van de access key, open je een terminal en navigeer je naar de folder waar het main.tf-bestand staat. Voer vervolgens de volgende commando's uit:
+Na het verkrijgen van de access key, kan de omgeving verwijderd worden door de volgende stappen uit te voeren:
 ```bash
 export AWS_ACCESS_KEY_ID=***  
 export AWS_SECRET_ACCESS_KEY=***
@@ -168,35 +190,46 @@ Uitleg:
 - terraform destroy: Verwijdert de omgeving en bijbehorende infrastructuur
 
 ## Update omgeving
-Wanneer er iets aangepast moet worden, dient men rekening te houden met de [Branching strategy](./Branching_strategy.md).
+Bij het uitvoeren van updates moet rekening worden gehouden met de [Branching strategy](./Branching_strategy.md).
 
 ### Access tokens
-Bij het werken met GitLab moet men rekening houden met de access tokens. Deze tokens hebben een vervaldatum, zodat ze niet onbeperkt actief blijven, wat de veiligheid van het systeem verhoogt. Zodra de tokens vervallen, dienen ze te worden geroteerd.
+Bij werken met GitLab dient rekening gehouden te worden met de access tokens. Deze tokens hebben een vervaldatum en dienen geroteerd te worden zodra ze verlopen.
 
 ![Access tokens](../images/access_tokens.png)
 
 #### Deploy_db
-Deze access token wordt gebruikt bij het uitvoeren van migrations en seeders. Als de token vervalt, kan deze worden geroteerd. Na rotatie dient de CI/CD-variabele te worden aangepast zoals beschreven in de [GitLab documentation](https://docs.gitlab.com/ee/ci/variables/).
+Deze token wordt gebruikt bij het uitvoeren van migraties en seeders. Na rotatie moet de CI/CD-variabele worden aangepast zoals beschreven in de [GitLab documentation](https://docs.gitlab.com/ee/ci/variables/).
+
 - CREDENTIALS_GIT_CLONE
-In deze variabele moet de waard word ingevuld, maar deze moet eerst naar base64 worden gecodeerd:
-- group_93892891_bot_fd57d0d326161b7dbbf93997d1cec853:paswoord  
+  
+Voor de correcte werking van het systeem moet de combinatie van gebruikersnaam en paswoord worden gecodeerd in base64. Het voorbeeld hieronder toont de structuur die moet worden gecodeerd, waarbij het paswoord vervangen moet worden door de waarde van de access token:
+```
+group_93892891_bot_fd57d0d326161b7dbbf93997d1cec853:paswoord
+```
+Vervang de waarde van access_token met de daadwerkelijke toegangstoken die je hebt ontvangen. Deze combinatie moet vervolgens gecodeerd worden naar base64.
 #### aws_ecs_container_pull
-Deze access token wordt gebruikt om de image uit de GitLab-register te pullen. Ook hier moet de CI/CD-variabele worden aangepast zoals beschreven in de [GitLab-documentatie](https://docs.gitlab.com/ee/ci/variables/).
+
+Deze token wordt gebruikt om de Docker-image uit de GitLab container registry te pullen. Ook deze token moet worden aangepast na rotatie zoals beschreven in de [GitLab-documentatie](https://docs.gitlab.com/ee/ci/variables/).
+
 - AWS_ECS_CONTAINER_PULL_GITLAB_USERNAME = group_93892891_bot_64cb7f1d0a3e03e51a3695fb5de8f5c7
-- AWS_ECS_CONTAINER_PULL_GITLAB_PASSWORD = paswoord
+- AWS_ECS_CONTAINER_PULL_GITLAB_PASSWORD = ```Base64 encoded access token```
+
 #### prometheus_pipeline_monitoring
-Deze access token wordt gebruikt voor monitoring. Het is niet cruciaal als deze token vervalt, aangezien monitoring alleen mogelijk is vanaf het schoolnetwerk.
-### Frontend
-Als er een nieuwe versie van de frontend online moet komen, moet men de wijzigingen mergen naar de branch die men wil bijwerken.
-### Backend
-Als er een nieuwe versie van de backend online moet komen, moet men de wijzigingen mergen naar de juiste branch.
-Als de migrations en de seeders opnieuw uitgevoerd moeten worden, kan dit handmatig worden gestart in de pipeline van de betreffende branch.
+
+Deze token wordt gebruikt voor monitoring. Het vervallen van deze token is niet kritisch, aangezien monitoring alleen mogelijk is vanaf het schoolnetwerk.
+
+### Frontend en Backend
+
+Om een nieuwe versie van de frontend of backend online te zetten, dienen de wijzigingen gemerged te worden naar de juiste branch. Indien nodig, kunnen migraties en seeders handmatig worden uitgevoerd via de CI/CD-pipeline.
+
 ![pipeline button](../images/pipeline_button.png)
 ![jobs backens](../images/jobs_backend.png)
 
 Als men op de "create-jump-host" knop klikt, worden de migrations en seeders opnieuw uitgevoerd op de database.
+
 ### Infra
-Op de branches staging en development kan men de drie verschillende Terraform-jobs starten.
+
+Op de staging- en production-branches kunnen verschillende Terraform-jobs gestart worden om de infrastructuur aan te passen.
 
 ![jobs infra](../images/jobs_infra.png) 
 
@@ -204,14 +237,17 @@ Op de branches staging en development kan men de drie verschillende Terraform-jo
 - deploy_infrastructure zet de omgeving op voor de specifieke branch.
 
 ## Aanmaken nieuwe omgeving
+
 Bij elke terrafrom-omgeving moet eerst het onderstaande commando worden uitgevoerd met de juiste gegevens:
+
 ``` bash
 export AWS_ACCESS_KEY_ID=***  
 export AWS_SECRET_ACCESS_KEY=***
 export AWS_DEFAULT_REGION=eu-west-3
 ```
-### General infrastructer
-Er moet maar slecht één general infratructer zijn. Als deze al online is, hoeft er geen nieuwe aangemaakt te worden.
+
+### General infrastructure
+Er mag slechts één algemene infrastructuur-omgeving bestaan. Indien deze al beschikbaar is, hoeft er geen nieuwe aangemaakt te worden.
 
 Om deze omgeving te creëren, moeten vier variabelen worden toegevoegd aan het bestand terraform.auto.tfvars in de  infra-repository, binnen de folder AWS/Deploy_general_infrastructure.
 
@@ -228,7 +264,9 @@ terraform apply
 ```
 
 ### Infrastructure
-Om een nieuwe omgeving op te zetten, moet men in de repository infra in de folder AWS/Deploy_infrastructure het bestand terraform.auto.tfvars aanpassen door de volgende variabelen toe te voegen en in te vullen:
+
+Voor het opzetten van een nieuwe omgeving dienen de variabelen in het terraform.auto.tfvars-bestand van de AWS/Deploy_infrastructure folder aangepast te worden.
+
 ```hcl 
 access_key = "" #access key van een gebruiker die in de group "normale_user_group" zit.
 secret_key = "" #access key van een gebruiker die in de group "normale_user_group" zit.
@@ -250,7 +288,9 @@ frontend_cpu = 256
 frontend_memory = 512
 frontend_image = "" #plaats image url van de container hier
 ```
-In het bestand main.tf moet staging vervagen worden door dezelfde variabele naam die gebruikt wordt bij de variabele branch_name.
+
+In het bestand main.tf moet staging vervangen worden door dezelfde variabele naam die gebruikt wordt bij de variabele branch_name.
+
 ```hcl
   backend "s3" {
     bucket  = "vzw-kompas-tfstate"
@@ -259,7 +299,9 @@ In het bestand main.tf moet staging vervagen worden door dezelfde variabele naam
     encrypt = true
   }
 ```
+
 Daarna moeten de volgende commando’s in de terminal uitgevoerd worden:
+
 ```bash
 terraform init
 terraform apply
