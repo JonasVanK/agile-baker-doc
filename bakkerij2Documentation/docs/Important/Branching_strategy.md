@@ -2,31 +2,26 @@
 
 ## Branches
 
-Binnen gitlab wordt er een bepaalde branching strategy afgedwongen.
+Binnen GitLab wordt een specifieke branching strategy afgedwongen.
 
-Als eerste hebben we 3 main branches die altijd blijven bestaan.
+### Hoofdbranches
 
-Daarnaast maken we gebruik van feature branches.
+We hebben drie hoofdbranches die altijd blijven bestaan:
 
-### dev
-
-Deze branch is bedoelt om meerdere features te samen te kunnen testen.
-
-### staging
-
-Deze branch is bedoelt om een zo goed als afgewerkt product (of deelproduct) online te hebben zodat deze door de klant bekeken kan worden.
-
-### production
-
-Deze branch is de branch met de laatste gereleasde code op.
+1. dev
+   Deze branch is bedoeld om meerdere features samen te kunnen testen.
+2. staging
+   Deze branch is bedoeld om een bijna-afgewerkt product (of deelproduct) online beschikbaar te maken, zodat dit door de klant bekeken kan worden.
+3. production
+   Deze branch bevat de laatste gereleasde code.
 
 ### feature branches
 
-Deze branches worden aangemaakt via issues en hierin wordt dan aan de feature gewerkt. Deze branches worden ook weer verwijdert als de feature die er aan hangt compleet is en de feature branch gemerged wordt naar de dev branch.
+Feature branches worden aangemaakt via issues, en hierin wordt aan specifieke features gewerkt. Zodra een feature compleet is, wordt de feature branch gemerged naar de dev-branch en daarna verwijderd.
 
 ## Merge flows
 
-Binnen gitlab wordt er afgedwongen dat er maar van bepaalde branches naar andere branches gemerged kan worden. Hieronder een overzicht.
+Binnen GitLab wordt afgedwongen dat er alleen tussen specifieke branches gemerged kan worden. Hieronder een overzicht van de toegestane merge flows:
 
 |  Origin Branch | Destination Branch | Allowed |
 |:--------------:|:------------------:|:-------:|
@@ -45,6 +40,9 @@ Binnen gitlab wordt er afgedwongen dat er maar van bepaalde branches naar andere
 
 ## Commit messages
 
-Als laatste dwingen wij af dat er in elke commit message een issue gementioned wordt. Dit wordt gedaan aan de hand van volgende regular expression: #\d+
+We dwingen af dat elke commit message een issue vermeldt. Dit gebeurt met behulp van de volgende regular expression: 
+```
+#\d+
+```
 
-Deze checkt heel simpel of er ergens in de message een # met 1 of meer cijfers erachter staat.
+Deze controleert of er ergens in de commit message een # staat, gevolgd door één of meer cijfers.

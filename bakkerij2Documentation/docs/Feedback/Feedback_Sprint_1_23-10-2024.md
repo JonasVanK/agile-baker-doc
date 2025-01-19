@@ -1,8 +1,8 @@
 # Feedback Sprint 1
 
-- Definition of done concretiseren
-- Retrospective teamprocess (Ook een doen zo snel mogelijk)
-- Issues progress in comments bijzetten (bv als blocked waarom)
-- Issue boards / itteration
-- Sprint goal!!! moet duidelijk zijn voor klant
-- Opschrijven van feedback tijdens feedback moment
+- Definition of Done concretiseren.
+- Retrospective van het teamproces (zo snel mogelijk uitvoeren).
+- Voortgang van issues in comments bijwerken (bijvoorbeeld aangeven waarom een issue geblokkeerd is).
+- Issue boards / iteraties beter organiseren.
+- Sprint goal! Moet duidelijk zijn voor de klant.
+- Feedback tijdens feedbackmomenten noteren.

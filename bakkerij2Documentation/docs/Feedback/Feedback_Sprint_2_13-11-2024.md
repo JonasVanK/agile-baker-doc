@@ -1,10 +1,10 @@
 # Feedback Sprint 2
-- Als we geen AWS credentials krijgen dan kunnen we op Plesk deployen.
-- Zorgen dat frontend met backend verbonden is op einde van sprint
-- Zorg dat er een test dev server is en niet enkel op localhost staat. zodat ook leerkrachten deze kunnen bekijken en testen
+- Als we geen AWS-credentials krijgen, kunnen we op Plesk deployen.
+- Zorgen dat de frontend met de backend verbonden is aan het einde van de sprint.
+- Zorg dat er een test-dev-server is en dat deze niet enkel lokaal (localhost) draait, zodat leerkrachten deze kunnen bekijken en testen.
 - **Descriptions bij ticketjes schrijven!!!!!**
-- Check andere iterations voor verdwaalde ticketjes!
-- Toegevoegd doel: Dev omgeving
-- Peer evaluatie blijven volhouden!!
-- maak een duidelijk sprintgoal
-- over iteration verwijderen 
+- Controleer andere iteraties op verdwaalde ticketjes.
+- Toegevoegd doel: een ontwikkelomgeving opzetten.
+- Peer-evaluatie blijven volhouden!
+- Maak een duidelijke sprintgoal.
+- Verwijder overbodige iteraties.
