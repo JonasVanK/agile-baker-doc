@@ -4,6 +4,7 @@
 - [Contactgegevens](#contactgegevens)
 - [Huidige situatie](#huidige-situatie)
 - [Opbouw project](#opbouw-project)
+- [Prijs](#prijs)
 - [Docker](#docker)
 - [services accounts](#services-accounts)
 - [Verwijderen omgeving](#verwijderen-omgeving)
@@ -50,6 +51,9 @@ Deze twee omgevingen hebben elk een configuratiebestand (tfstate). Daarnaast is 
 - general
 
 ![schema](../images/schema.png)
+
+## Prijs 
+De prijs per omgeving bedraagd 58.05 USD per maand.
 
 ## Docker
 ### Frontend
