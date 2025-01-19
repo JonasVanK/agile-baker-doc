@@ -89,7 +89,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
-      additionalLanguages: ['hcl'],
+      additionalLanguages: ['hcl', 'shell-session', 'bash'],
     },
   } satisfies Preset.ThemeConfig,
 };
